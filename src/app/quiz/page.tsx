@@ -1,9 +1,14 @@
-"use client";
+import type { Metadata } from 'next';
+import { questions } from '@/data/questions';
+import { specializations } from '@/data/specializations';
+import Quiz from '@/components/Quiz';
 
-import QuizComponent from '@/components/QuizComponent';
+export const metadata: Metadata = {
+  title: 'Career quiz',
+  description: `Answer ${questions.length} questions to see which tech specializations fit you best.`,
+};
 
 export default function QuizPage() {
-  return (
-    <QuizComponent />
-  );
+  const specs = specializations.map(({ id, name, description, averageSalary }) => ({ id, name, description, averageSalary }));
+  return <Quiz questions={questions} specs={specs} />;
 }

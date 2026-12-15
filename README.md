@@ -4,34 +4,20 @@ A comprehensive web application designed to guide individuals in discovering the
 
 ## Features
 
-- **Intuitive Landing Page**: A welcoming homepage offering clear paths to either take the career quiz or explore specializations directly. Now uses `SpecializationCard` for featured specializations.
-- **Interactive Career Quiz**: A streamlined questionnaire (limited to 10 questions) that assesses user interests, skills, and preferences. Features a visual progress bar for enhanced user experience, improved focus management, and animations.
-- **Enhanced Recommendation Algorithm**: Processes user answers to calculate and present a ranked list of suitable tech specializations, accompanied by a bar chart visualization for clearer comparison.
-- **Comprehensive Specialization Directory**: Allows users to browse and search through a detailed list of tech specializations. Now uses `SpecializationCard` and includes an accessible search input.
-- **Detailed Specialization Information**: Provides comprehensive details for various tech specializations, including job titles, requirements, suitable candidate traits, average salary, key skills, tools & technologies, challenges, future outlook, recommended certifications, key projects/applications, growth trajectory, and external resources. Tabs are now horizontally scrollable for better mobile experience.
-- **Unified UI/UX Design**: A consistent and modern dark theme with unified typography, refined color palette, standardized interactive elements, and subtle animations for a polished user experience.
-- **Responsive Design**: The application is designed to be accessible and functional across various devices (mobile and desktop), with a responsive navigation bar (hamburger menu) for smaller screens.
+- **Career quiz**: 11 questions, one per screen, with Back/Next, keyboard shortcuts (1-9, arrows) and progress saved on the device so you can resume later.
+- **Normalised matching**: each specialization is scored as a share of the most it could earn from your answers, so paths that appear in fewer options are not penalised. Results show a match percentage, the answers behind the top match, a close-call note, and the full ranking.
+- **Specialization directory**: search by name, skill, tool or job title.
+- **Detail pages**: overview, skills and tools, career outlook, and a career ladder with possible next moves. Tabs are deep-linkable (`/specializations/ai-ml#growth`).
+- **Minimal, mobile-first UI**: light and dark themes follow the system setting, 44px+ tap targets, sticky quiz controls, safe-area aware, reduced-motion support.
 
 ## Technology Stack
 
-- **Frontend**: Next.js, React, TypeScript, Tailwind CSS, Recharts (for visualizations)
-- **Backend**: Next.js API Routes
-- **Deployment**: Git-based platforms (e.g., Vercel, Netlify)
+- Next.js 15 (App Router, static generation), React 19, TypeScript, Tailwind CSS 4
+- Scoring logic in `src/lib/scoring.ts`, shared by the quiz and the API
 
 ## How It Works
 
-The application uses a weighted scoring algorithm to match users with suitable specializations based on their responses to a concise set of 10 questions covering:
-
-- Interests
-- Skills
-- Work environment preferences
-- Personality traits
-- Career goals
-- Ethical/Social Impact Preference
-- Problem-Solving Approach
-- Future Technology Trends
-
-Each response adds weight to relevant specializations, and the top matches are presented to the user with detailed information and a visual comparison of scores. The user experience has been enhanced with improved navigation and visual feedback.
+For every answered question, each option adds weight to some specializations. A specialization's match is `points earned / best possible points from the questions answered`, rounded to a percentage. Ties fall back to raw points.
 
 ## Getting Started
 
@@ -59,22 +45,12 @@ Each response adds weight to relevant specializations, and the top matches are p
 
 ## Project Structure
 
-- `src/app/page.tsx`: The new landing page, offering navigation to the quiz or specialization directory. Now uses `SpecializationCard` for featured specializations.
-- `src/app/layout.tsx`: Root layout component for the application, now including the global `Navbar`.
-- `src/app/quiz/page.tsx`: The main quiz component page.
-- `src/app/specializations/page.tsx`: Page for listing all specializations with search functionality. Now uses `SpecializationCard`.
-- `src/app/specializations/[id]/page.tsx`: Dynamic page for displaying individual specialization details.
-- `src/components/Navbar.tsx`: Navigation bar component for consistent site-wide navigation, now with mobile responsiveness (hamburger menu).
-- `src/components/ProgressBar.tsx`: Component for visually representing quiz progress with enhanced styling.
-- `src/components/QuizComponent.tsx`: The main quiz component, refactored for better structure and UX, using `ResultCard`, improved focus management, and animations.
-- `src/components/ResultCard.tsx`: Component for displaying a single recommendation result with improved visual appeal and hover effects.
-- `src/components/SpecializationCard.tsx`: Reusable component for displaying specialization overview cards.
-- `src/components/SpecializationDetail.tsx`: Component for displaying detailed specialization information, now with enhanced card designs, colorful hover effects for sections, and horizontally scrollable tabs.
-- `src/components/types.ts`: Centralized type definitions for the application.
-- `src/data/`: Data models and content
-  - `specializations.ts`: Information about CSE specializations.
-  - `questions.ts`: Question flow and scoring weights.
-- `src/app/api/`: Backend API routes
+- `src/app/page.tsx`: landing page
+- `src/app/quiz/page.tsx` + `src/components/Quiz.tsx`: quiz and results
+- `src/app/specializations/page.tsx` + `src/components/SpecializationBrowser.tsx`: searchable directory
+- `src/app/specializations/[id]/page.tsx` + `src/components/SpecializationDetail.tsx`: statically generated detail pages
+- `src/lib/scoring.ts`: match scoring
+- `src/data/`: questions, specializations, career growth data
 
 ## API Endpoints
 
@@ -82,7 +58,8 @@ Each response adds weight to relevant specializations, and the top matches are p
 - `GET /api/specializations/[id]`: Get a specific specialization
 - `GET /api/questions`: Get all questions
 - `GET /api/recommendations`: Get specializations and questions
-- `POST /api/recommendations`: Calculate recommendations based on answers
+- `POST /api/recommendations`: rank specializations. Body `{ "answers": { "<questionId>": "<optionId>" } }` (an array of option ids in question order also works)
+- `GET /api/career-growth`: career ladders and transitions
 
 ## License
 
