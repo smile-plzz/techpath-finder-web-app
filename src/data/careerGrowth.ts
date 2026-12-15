@@ -27,7 +27,7 @@ export interface SpecializationCareerData {
 
 export const careerGrowthData: SpecializationCareerData[] = [
   {
-    specializationId: 'ai-machine-learning',
+    specializationId: 'ai-ml',
     careerPaths: [
       {
         id: 'ai-ml-1',
@@ -57,7 +57,7 @@ export const careerGrowthData: SpecializationCareerData[] = [
     careerJumps: [
       {
         id: 'ai-ml-to-data-science',
-        fromSpecializationId: 'ai-machine-learning',
+        fromSpecializationId: 'ai-ml',
         toSpecializationId: 'big-data',
         commonSkillsOverlap: ['Python', 'Statistics', 'Data Analysis', 'SQL'],
         transitionDifficulty: 'Easy',
@@ -65,7 +65,7 @@ export const careerGrowthData: SpecializationCareerData[] = [
       },
       {
         id: 'ai-ml-to-robotics',
-        fromSpecializationId: 'ai-machine-learning',
+        fromSpecializationId: 'ai-ml',
         toSpecializationId: 'robotics',
         commonSkillsOverlap: ['Python', 'Algorithms', 'Control Systems (basic)'],
         transitionDifficulty: 'Medium',
@@ -152,7 +152,7 @@ export const careerGrowthData: SpecializationCareerData[] = [
       {
         id: 'ux-to-frontend',
         fromSpecializationId: 'ux-design',
-        toSpecializationId: 'web-development', // Assuming a generic web dev specialization exists or can be added
+        toSpecializationId: 'web-development',
         commonSkillsOverlap: ['HTML', 'CSS', 'JavaScript (basic)', 'Prototyping Tools'],
         transitionDifficulty: 'Medium',
         notes: 'Requires strong coding skills and understanding of frontend frameworks.',
@@ -238,7 +238,7 @@ export const careerGrowthData: SpecializationCareerData[] = [
       {
         "id": "robo-jump-001",
         "fromSpecializationId": "robotics",
-        "toSpecializationId": "ai-machine-learning",
+        "toSpecializationId": "ai-ml",
         "commonSkillsOverlap": ["Machine Learning", "Python"],
         "transitionDifficulty": "Medium",
         "notes": "Focus on expanding AI expertise, particularly in neural networks and deep learning frameworks like TensorFlow."
@@ -340,7 +340,7 @@ export const careerGrowthData: SpecializationCareerData[] = [
       {
         "id": "bio-jump-002",
         "fromSpecializationId": "bioinformatics",
-        "toSpecializationId": "ai-machine-learning",
+        "toSpecializationId": "ai-ml",
         "commonSkillsOverlap": ["Statistical Analysis", "Python"],
         "transitionDifficulty": "Medium",
         "notes": "Requires learning machine learning frameworks like TensorFlow or PyTorch for predictive modeling."
@@ -387,7 +387,7 @@ export const careerGrowthData: SpecializationCareerData[] = [
       {
         "id": "gd-jump-002",
         "fromSpecializationId": "game-design",
-        "toSpecializationId": "ai-machine-learning",
+        "toSpecializationId": "ai-ml",
         "commonSkillsOverlap": ["Python", "Algorithm Development"],
         "transitionDifficulty": "Hard",
         "notes": "Requires significant training in AI and machine learning, particularly for NPC behavior or procedural content."
@@ -434,7 +434,7 @@ export const careerGrowthData: SpecializationCareerData[] = [
       {
         "id": "bd-jump-002",
         "fromSpecializationId": "big-data",
-        "toSpecializationId": "ai-machine-learning",
+        "toSpecializationId": "ai-ml",
         "commonSkillsOverlap": ["Python", "Data Analysis"],
         "transitionDifficulty": "Medium",
         "notes": "Requires learning machine learning algorithms and tools like TensorFlow or PyTorch for predictive analytics."

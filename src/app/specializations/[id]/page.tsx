@@ -1,87 +1,44 @@
-"use client";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { specializations } from '@/data/specializations';
+import { careerGrowthData } from '@/data/careerGrowth';
+import SpecializationDetail, { type ResolvedJump } from '@/components/SpecializationDetail';
 
-import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
-import SpecializationDetail from '@/components/SpecializationDetail';
+type Params = Promise<{ id: string }>;
 
-interface Specialization {
-  id: string;
-  name: string;
-  description: string;
-  jobTitles: string[];
-  requirements: string[];
-  suitableFor: string[];
-  averageSalary: string;
-  skills: string[];
-  tools: string[];
-  challenges: string[];
-  futureOutlook: string;
-  certifications: string[];
-  keyProjects: string[];
-  growthTrajectory: string;
-  externalResources: { name: string; url: string; }[];
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return specializations.map((s) => ({ id: s.id }));
 }
 
-export default function SpecializationDetailPage() {
-  const params = useParams();
-  const { id } = params;
-  const [specialization, setSpecialization] = useState<Specialization | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { id } = await params;
+  const spec = specializations.find((s) => s.id === id);
+  return spec ? { title: spec.name, description: spec.description } : {};
+}
 
-  useEffect(() => {
-    if (id) {
-      async function fetchSpecialization() {
-        try {
-          const res = await fetch(`/api/specializations/${id}`);
-          if (!res.ok) {
-            throw new Error('Failed to fetch specialization');
-          }
-          const data = await res.json();
-          setSpecialization(data.specialization);
-          setLoading(false);
-        } catch (err) {
-          setError((err as Error).message);
-          setLoading(false);
-        }
-      }
-      fetchSpecialization();
-    }
-  }, [id]);
+const titleCase = (id: string) => id.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
-  const handleBack = () => {
-    window.history.back();
-  };
+export default async function SpecializationPage({ params }: { params: Params }) {
+  const { id } = await params;
+  const spec = specializations.find((s) => s.id === id);
+  if (!spec) notFound();
 
-  if (loading) {
-    return (
-      <main className="flex min-h-screen flex-col items-center justify-center p-6 md:p-24">
-        <div className="text-2xl font-semibold">Loading specialization details...</div>
-      </main>
-    );
-  }
-
-  if (error) {
-    return (
-      <main className="flex min-h-screen flex-col items-center justify-center p-6 md:p-24">
-        <div className="text-2xl font-semibold text-red-500">Error: {error}</div>
-      </main>
-    );
-  }
-
-  if (!specialization) {
-    return (
-      <main className="flex min-h-screen flex-col items-center justify-center p-6 md:p-24">
-        <div className="text-2xl font-semibold">Specialization not found.</div>
-      </main>
-    );
-  }
+  const growth = careerGrowthData.find((g) => g.specializationId === spec.id) ?? null;
+  const jumps: ResolvedJump[] =
+    growth?.careerJumps.map((j) => {
+      const target = specializations.find((s) => s.id === j.toSpecializationId);
+      return { ...j, toName: target?.name ?? titleCase(j.toSpecializationId), toHref: target ? `/specializations/${target.id}` : null };
+    }) ?? [];
 
   return (
-    <main className="flex min-h-screen flex-col items-center p-6 md:p-24 bg-gradient-to-br from-gray-900 to-black text-white">
-      <div className="z-10 max-w-5xl w-full items-center justify-between font-mono text-sm">
-        <SpecializationDetail specialization={specialization} onBack={handleBack} />
-      </div>
-    </main>
+    <div className="py-8 sm:py-12">
+      <Link href="/specializations" className="inline-flex h-10 items-center gap-1 text-sm text-muted hover:text-fg">
+        ← All specializations
+      </Link>
+      <SpecializationDetail specialization={spec} ladder={growth?.careerPaths ?? []} jumps={jumps} />
+    </div>
   );
 }

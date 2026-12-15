@@ -1,27 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { specializations } from '@/data/specializations';
 
-// API route to get a specific specialization by ID
-export async function GET(
-  request: NextRequest
-) {
-  try {
-    const id = request.nextUrl.pathname.split('/').pop();
-    const specialization = specializations.find(spec => spec.id === id);
-    
-    if (!specialization) {
-      return NextResponse.json(
-        { error: 'Specialization not found' },
-        { status: 404 }
-      );
-    }
-    
-    return NextResponse.json({ specialization });
-  } catch (error) {
-    console.error('Error fetching specialization:', error);
-    return NextResponse.json(
-      { error: 'Failed to fetch specialization' },
-      { status: 500 }
-    );
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const specialization = specializations.find((spec) => spec.id === id);
+  if (!specialization) {
+    return NextResponse.json({ error: 'Specialization not found' }, { status: 404 });
   }
+  return NextResponse.json({ specialization });
 }
